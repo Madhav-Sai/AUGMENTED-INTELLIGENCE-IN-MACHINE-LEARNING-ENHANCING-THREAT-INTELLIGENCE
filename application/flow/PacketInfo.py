@@ -62,7 +62,10 @@ class PacketInfo:
             self.src_port = p.getlayer(UDP).sport
 
         if self.pid is None and self.p_name == '':
-            connections = psutil.net_connections()
+            try:
+                connections = psutil.net_connections()
+            except (psutil.AccessDenied, PermissionError):
+                connections = []
             # port = int(sys.argv[1])
             # print('-'*10)
             # print(self.src_port)
@@ -72,7 +75,10 @@ class PacketInfo:
                 # print( psutil.Process(con.pid).name(),con.pid, con.laddr.port )
                 if (con.laddr.port - self.src_port ==0.0) or (con.laddr.port - self.dest_port ==0.0):
                     self.pid = con.pid
-                    self.p_name = psutil.Process(con.pid).name()
+                    try:
+                        self.p_name = psutil.Process(con.pid).name() if con.pid else ''
+                    except (psutil.Error, OSError):
+                        self.p_name = ''
 
 
     def getSrcPort(self):
@@ -85,11 +91,17 @@ class PacketInfo:
             self.dest_port = p.getlayer(UDP).dport
 
         if self.pid is None and self.p_name == '':
-            connections = psutil.net_connections()
+            try:
+                connections = psutil.net_connections()
+            except (psutil.AccessDenied, PermissionError):
+                connections = []
             for con in connections:
                 if (con.laddr.port - self.src_port ==0.0) or (con.laddr.port - self.dest_port ==0.0):
                     self.pid = con.pid
-                    self.p_name = psutil.Process(con.pid).name()
+                    try:
+                        self.p_name = psutil.Process(con.pid).name() if con.pid else ''
+                    except (psutil.Error, OSError):
+                        self.p_name = ''
 
     def getPID(self):
         return self.pid
@@ -110,14 +122,14 @@ class PacketInfo:
         return self.protocol
 
     def setTimestamp(self, p):
-        self.timestamp = p.time
+        self.timestamp = float(p.time)
 
     def getTimestamp(self):
         return self.timestamp
 
     def setPSHFlag(self, p):
         if p.haslayer(TCP):
-            tcp_flags = p[TCP].flags
+            tcp_flags = str(p[TCP].flags)
             flag = [flags[x] for x in tcp_flags]
             if 'PSH' in flag:
                 self.PSH_flag = True
@@ -127,7 +139,7 @@ class PacketInfo:
 
     def setFINFlag(self, p):
         if p.haslayer(TCP):
-            tcp_flags = p[TCP].flags
+            tcp_flags = str(p[TCP].flags)
             flag = [flags[x] for x in tcp_flags]
             if 'FIN' in flag:
                 self.FIN_flag = True
@@ -137,7 +149,7 @@ class PacketInfo:
 
     def setSYNFlag(self, p):
         if p.haslayer(TCP):
-            tcp_flags = p[TCP].flags
+            tcp_flags = str(p[TCP].flags)
             flag = [flags[x] for x in tcp_flags]
             if 'SYN' in flag:
                 self.SYN_flag = True
@@ -147,7 +159,7 @@ class PacketInfo:
 
     def setACKFlag(self, p):
         if p.haslayer(TCP):
-            tcp_flags = p[TCP].flags
+            tcp_flags = str(p[TCP].flags)
             flag = [flags[x] for x in tcp_flags]
             if 'ACK' in flag:
                 self.ACK_flag = True
@@ -157,7 +169,7 @@ class PacketInfo:
 
     def setURGFlag(self, p):
         if p.haslayer(TCP):
-            tcp_flags = p[TCP].flags
+            tcp_flags = str(p[TCP].flags)
             flag = [flags[x] for x in tcp_flags]
             if 'URG' in flag:
                 self.URG_flag = True
@@ -167,7 +179,7 @@ class PacketInfo:
 
     def setRSTFlag(self, p):
         if p.haslayer(TCP):
-            tcp_flags = p[TCP].flags
+            tcp_flags = str(p[TCP].flags)
             flag = [flags[x] for x in tcp_flags]
             if 'RST' in flag:
                 self.RST_flag = True

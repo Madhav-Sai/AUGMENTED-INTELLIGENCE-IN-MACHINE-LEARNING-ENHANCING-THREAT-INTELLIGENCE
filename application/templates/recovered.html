@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Type" content="text/html;charset=utf8">
+    <meta name="viewport" content="width=device-width, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="stylesheet" type="text/css" href="/static/recovered/css/thirdparty.min.css">
+    <link rel="stylesheet" type="text/css" href="/static/recovered/css/main.css">
+    <link rel="stylesheet" type="text/css" href="/static/recovered/css/media.css">
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/socket.io/4.4.1/socket.io.min.js"></script>
+
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.5.0/Chart.min.js"></script>
+
+    <script src="/static/recovered/js/application.js"></script>
+
+    <link rel="stylesheet" href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+  <div class="jumbotron">
+    <h1>APT Detection System</h1>
+    <p>By NVH</p>
+  </div>
+</div>
+    
+
+
+<div class="container" id="content">
+    <canvas width = 60 height = 20 id="myChart"></canvas>
+    <div class="row">
+        <p>Captured flow info here:</p>
+        <h3>Captured flow:</h3>
+        <div id="log">
+        <table width="100%" border="1" cellpadding="2" cellspacing="0" class="display compact" id="details">
+        </table>
+        </div> <!-- /#log -->
+    </div>
+</div>
+<noscript>
+  <div id="noscript">
+      Javascript is disabled in your browser. You must have Javascript enabled to utilize the functionality of this page.
+  </div>
+</noscript>
+
+
+<div class="container" style="padding:24px 0"><hr><h3>Capture, events & alerts</h3><p>This dashboard and source-IP graph are recovered from the source matching your existing models. The classifier uses the recovered original Random Forest. Packet capture requires OS capture permissions.</p><button id="captureStart">Start packet capture</button> <button id="captureStop">Stop</button> <a href="/">Connection monitor</a><p id="idsStatus" role="status"></p><form id="pcapForm"><label>Analyze an existing packet capture (.pcap/.pcapng, up to 16 MB)<input type="file" id="pcapFile" accept=".pcap,.pcapng" required></label><button type="submit">Analyze capture</button></form><h3>Detection events</h3><div style="overflow:auto"><table class="table"><thead><tr><th>Time</th><th>Source</th><th>Destination</th><th>Model label</th><th>Confidence</th><th>Risk</th></tr></thead><tbody id="idsAlerts"></tbody></table></div><p><a href="https://github.com/HoangNV2001/Real-time-IDS">Recovered upstream source: Nguyen Viet Hoang / Real-time-IDS</a></p></div><script src="/static/ids-controls.js"></script></body>
+</html>

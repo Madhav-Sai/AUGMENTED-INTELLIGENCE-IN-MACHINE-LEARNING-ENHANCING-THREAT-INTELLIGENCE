@@ -1,0 +1,13 @@
+{
+  "source": "https://github.com/HoangNV2001/Real-time-IDS",
+  "commit": "c51564c3c40f8cfdc511c947139502097402224d",
+  "existing_assets_matched": [
+    "autoencoder_39ft.hdf5",
+    "explainer"
+  ],
+  "recovered_assets": [
+    "model.pkl",
+    "preprocess_pipeline_AE_39ft.save"
+  ],
+  "git_blob_hashes_verified": true
+}
